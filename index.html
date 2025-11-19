@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anxo - Portfolio Personal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #667eea;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            background: white;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+            border-radius: 10px;
+            color: white;
+        }
+
+        .info-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .info-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 600px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #667eea;
+        }
+
+        input, textarea {
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact-info {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+
+        .contact-info h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info p {
+            margin: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Anxo</h1>
+        <p>Estudiante | Futbolista | IES Rodeira</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#inicio" onclick="showSection('inicio')">Inicio</a></li>
+            <li><a href="#sobre-mi" onclick="showSection('sobre-mi')">Sobre Mí</a></li>
+            <li><a href="#contacto" onclick="showSection('contacto')">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="inicio" class="active">
+            <h2>Bienvenido a mi Portfolio</h2>
+            <article>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 1.5rem;">
+                    ¡Hola! Soy Anxo, un estudiante de segundo de bachillerato apasionado por el fútbol y los retos académicos. 
+                    Esta es mi página web personal donde podrás conocer más sobre mí, mis intereses y cómo contactarme.
+                </p>
+                <p style="font-size: 1.1rem; color: #666;">
+                    Navega por las diferentes secciones para descubrir más sobre mi trayectoria educativa, deportiva y mis proyectos.
+                </p>
+            </article>
+        </section>
+
+        <section id="sobre-mi">
+            <h2>Sobre Mí</h2>
+            <article>
+                <div class="about-content">
+                    <div class="info-card">
+                        <div style="position: relative;">
+                            <svg id="futbol-img" width="100%" height="200" viewBox="0 0 800 200" style="border-radius: 8px; margin-bottom: 1rem; cursor: pointer;">
+                                <defs>
+                                    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#4A90E2;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                                <!-- Cielo -->
+                                <rect width="800" height="200" fill="url(#sky)"/>
+                                <!-- Campo de fútbol -->
+                                <rect y="120" width="800" height="80" fill="#2ecc71"/>
+                                <line x1="0" y1="120" x2="800" y2="120" stroke="#27ae60" stroke-width="2"/>
+                                <circle cx="400" cy="160" r="30" fill="none" stroke="#fff" stroke-width="3"/>
+                                <line x1="400" y1="120" x2="400" y2="200" stroke="#fff" stroke-width="3"/>
+                                <!-- Portería -->
+                                <rect x="650" y="140" width="80" height="60" fill="none" stroke="#fff" stroke-width="3"/>
+                                <!-- Jugadores -->
+                                <g>
+                                    <!-- Jugador 1 -->
+                                    <circle cx="200" cy="150" r="15" fill="#3498db"/>
+                                    <circle cx="200" cy="135" r="12" fill="#f39c12"/>
+                                    <line x1="200" y1="147" x2="200" y2="170" stroke="#3498db" stroke-width="4"/>
+                                    <line x1="200" y1="155" x2="185" y2="165" stroke="#3498db" stroke-width="3"/>
+                                    <line x1="200" y1="155" x2="215" y2="165" stroke="#3498db" stroke-width="3"/>
+                                    <!-- Jugador 2 -->
+                                    <circle cx="350" cy="155" r="15" fill="#e74c3c"/>
+                                    <circle cx="350" cy="140" r="12" fill="#f39c12"/>
+                                    <line x1="350" y1="152" x2="350" y2="175" stroke="#e74c3c" stroke-width="4"/>
+                                    <line x1="350" y1="160" x2="335" y2="170" stroke="#e74c3c" stroke-width="3"/>
+                                    <line x1="350" y1="160" x2="365" y2="170" stroke="#e74c3c" stroke-width="3"/>
+                                    <!-- Jugador 3 -->
+                                    <circle cx="500" cy="145" r="15" fill="#3498db"/>
+                                    <circle cx="500" cy="130" r="12" fill="#f39c12"/>
+                                    <line x1="500" y1="142" x2="500" y2="165" stroke="#3498db" stroke-width="4"/>
+                                    <line x1="500" y1="150" x2="485" y2="160" stroke="#3498db" stroke-width="3"/>
+                                    <line x1="500" y1="150" x2="515" y2="160" stroke="#3498db" stroke-width="3"/>
+                                </g>
+                                <!-- Balón -->
+                                <circle cx="420" cy="165" r="10" fill="#fff" stroke="#000" stroke-width="2"/>
+                                <path d="M 415 165 L 420 160 L 425 165 L 420 170 Z" fill="#000"/>
+                            </svg>
+                            <a href="#" onclick="downloadImage('futbol-img', 'futbol.png'); return false;" style="position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.9); padding: 8px 12px; border-radius: 5px; text-decoration: none; color: #667eea; font-weight: bold;">📥 Descargar</a>
+                        </div>
+                        <h3>⚽ Fútbol</h3>
+                        <p>
+                            El fútbol es una de mis grandes pasiones. Me encanta el trabajo en equipo, 
+                            la estrategia del juego y la emoción de cada partido. Es un deporte que me 
+                            ha enseñado disciplina, perseverancia y el valor del esfuerzo conjunto.
+                        </p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div style="position: relative;">
+                            <a href="https://www.edu.xunta.gal/centros/iesrodeira/" target="_blank" rel="noopener noreferrer">
+                                <svg id="estudio-img" width="100%" height="200" viewBox="0 0 800 200" style="border-radius: 8px; margin-bottom: 1rem; cursor: pointer;">
+                                    <defs>
+                                        <linearGradient id="wall" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#f0f0f0;stop-opacity:1" />
+                                            <stop offset="100%" style="stop-color:#d0d0d0;stop-opacity:1" />
+                                        </linearGradient>
+                                    </defs>
+                                    <!-- Pared -->
+                                    <rect width="800" height="200" fill="url(#wall)"/>
+                                    <!-- Pizarra -->
+                                    <rect x="50" y="20" width="300" height="150" fill="#2c3e50" stroke="#34495e" stroke-width="8"/>
+                                    <text x="200" y="70" font-size="24" fill="#ecf0f1" text-anchor="middle" font-family="Arial">IES Rodeira</text>
+                                    <text x="200" y="110" font-size="18" fill="#3498db" text-anchor="middle" font-family="Arial">2º Bachillerato</text>
+                                    <line x1="80" y1="135" x2="320" y2="135" stroke="#ecf0f1" stroke-width="2"/>
+                                    <!-- Mesa -->
+                                    <rect x="400" y="120" width="350" height="15" fill="#8B4513"/>
+                                    <rect x="420" y="135" width="15" height="65" fill="#654321"/>
+                                    <rect x="715" y="135" width="15" height="65" fill="#654321"/>
+                                    <!-- Libros -->
+                                    <rect x="450" y="95" width="50" height="25" fill="#e74c3c"/>
+                                    <rect x="510" y="98" width="50" height="22" fill="#3498db"/>
+                                    <rect x="570" y="100" width="50" height="20" fill="#2ecc71"/>
+                                    <!-- Laptop -->
+                                    <rect x="640" y="105" width="80" height="15" fill="#34495e"/>
+                                    <rect x="650" y="90" width="60" height="15" fill="#7f8c8d"/>
+                                    <line x1="655" y1="95" x2="705" y2="95" stroke="#3498db" stroke-width="1"/>
+                                    <line x1="660" y1="99" x2="700" y2="99" stroke="#3498db" stroke-width="1"/>
+                                    <!-- Estudiante -->
+                                    <circle cx="550" cy="70" r="20" fill="#f39c12"/>
+                                    <circle cx="550" cy="50" r="15" fill="#f39c12"/>
+                                    <line x1="550" y1="65" x2="550" y2="95" stroke="#3498db" stroke-width="6"/>
+                                    <line x1="550" y1="75" x2="530" y2="85" stroke="#3498db" stroke-width="4"/>
+                                    <line x1="550" y1="75" x2="570" y2="90" stroke="#3498db" stroke-width="4"/>
+                                </svg>
+                            </a>
+                            <a href="#" onclick="downloadImage('estudio-img', 'estudios.png'); return false;" style="position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.9); padding: 8px 12px; border-radius: 5px; text-decoration: none; color: #667eea; font-weight: bold;">📥 Descargar</a>
+                        </div>
+                        <h3>📚 Estudios</h3>
+                        <p>
+                            Actualmente estoy cursando segundo de bachillerato en el IES Rodeira. 
+                            Esta etapa es fundamental para mi futuro académico y profesional. Me esfuerzo 
+                            cada día por aprender y prepararme para los retos que vendrán.
+                        </p>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 2rem; padding: 2rem; background: #f8f9fa; border-radius: 10px;">
+                    <h3 style="color: #667eea; margin-bottom: 1rem;">Mi Filosofía</h3>
+                    <p style="font-size: 1.1rem; line-height: 1.8;">
+                        Creo firmemente en el equilibrio entre el deporte y los estudios. Ambos me ayudan a crecer 
+                        como persona y me preparan para enfrentar los desafíos del futuro. El fútbol me enseña a 
+                        trabajar en equipo, mientras que los estudios me proporcionan las herramientas necesarias 
+                        para alcanzar mis metas profesionales.
+                    </p>
+                </div>
+            </article>
+        </section>
+
+        <section id="contacto">
+            <h2>Contacto</h2>
+            <article>
+                <div style="text-align: center; margin-bottom: 2rem; position: relative;">
+                    <svg id="avatar-img" width="150" height="150" viewBox="0 0 150 150" style="border-radius: 50%; border: 5px solid #667eea; box-shadow: 0 4px 8px rgba(0,0,0,0.2); background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <!-- Cabeza -->
+                        <circle cx="75" cy="60" r="30" fill="#f39c12"/>
+                        <!-- Ojos -->
+                        <circle cx="65" cy="55" r="4" fill="#2c3e50"/>
+                        <circle cx="85" cy="55" r="4" fill="#2c3e50"/>
+                        <!-- Sonrisa -->
+                        <path d="M 60 70 Q 75 80 90 70" stroke="#2c3e50" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        <!-- Cuerpo -->
+                        <rect x="50" y="90" width="50" height="40" rx="10" fill="#3498db"/>
+                        <!-- Brazos -->
+                        <rect x="35" y="95" width="15" height="30" rx="7" fill="#3498db"/>
+                        <rect x="100" y="95" width="15" height="30" rx="7" fill="#3498db"/>
+                        <!-- Piernas -->
+                        <rect x="55" y="125" width="15" height="20" rx="7" fill="#2c3e50"/>
+                        <rect x="80" y="125" width="15" height="20" rx="7" fill="#2c3e50"/>
+                        <!-- Pelo -->
+                        <path d="M 45 50 Q 45 30 75 30 Q 105 30 105 50" fill="#2c3e50"/>
+                    </svg>
+                    <br>
+                    <a href="#" onclick="downloadImage('avatar-img', 'avatar-anxo.png'); return false;" style="display: inline-block; margin-top: 10px; background: #667eea; padding: 8px 16px; border-radius: 5px; text-decoration: none; color: white; font-weight: bold;">📥 Descargar Avatar</a>
+                </div>
+                
+                <p style="font-size: 1.1rem; margin-bottom: 2rem; text-align: center;">
+                    ¿Quieres ponerte en contacto conmigo? Rellena el siguiente formulario y te responderé lo antes posible.
+                </p>
+                
+                <form class="contact-form" onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="nombre">Nombre:</label>
+                        <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre completo">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required placeholder="tu@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="telefono">Teléfono:</label>
+                        <input type="tel" id="telefono" name="telefono" placeholder="+34 123 456 789">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje:</label>
+                        <textarea id="mensaje" name="mensaje" required placeholder="Escribe tu mensaje aquí..."></textarea>
+                    </div>
+                    
+                    <button type="submit">Enviar Mensaje</button>
+                </form>
+                
+                <aside class="contact-info">
+                    <h3>Información de Contacto</h3>
+                    <p><strong>Ubicación:</strong> IES Rodeira, Galicia</p>
+                    <p><strong>Email:</strong> anxo@ejemplo.com</p>
+                    <p><strong>Disponibilidad:</strong> Lunes a Viernes</p>
+                </aside>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Anxo - Todos los derechos reservados</p>
+        <p>IES Rodeira | Segundo de Bachillerato</p>
+    </footer>
+
+    <script>
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            
+            const nombre = document.getElementById('nombre').value;
+            const email = document.getElementById('email').value;
+            const mensaje = document.getElementById('mensaje').value;
+            
+            alert(`¡Gracias ${nombre}! Tu mensaje ha sido enviado correctamente. Te responderé a ${email} lo antes posible.`);
+            
+            e.target.reset();
+        }
+
+        function downloadImage(svgId, filename) {
+            const svg = document.getElementById(svgId);
+            const svgData = new XMLSerializer().serializeToString(svg);
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            const img = new Image();
+            
+            // Obtener dimensiones del SVG
+            const svgSize = svg.getBoundingClientRect();
+            canvas.width = svgSize.width;
+            canvas.height = svgSize.height;
+            
+            const svgBlob = new Blob([svgData], {type: 'image/svg+xml;charset=utf-8'});
+            const url = URL.createObjectURL(svgBlob);
+            
+            img.onload = function() {
+                ctx.drawImage(img, 0, 0);
+                canvas.toBlob(function(blob) {
+                    const link = document.createElement('a');
+                    link.download = filename;
+                    link.href = URL.createObjectURL(blob);
+                    link.click();
+                    URL.revokeObjectURL(url);
+                });
+            };
+            
+            img.src = url;
+        }
+
+        // Mostrar la sección de inicio por defecto
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('inicio');
+        });
+    </script>
+</body>
+</html>
